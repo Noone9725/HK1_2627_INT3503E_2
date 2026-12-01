@@ -1,0 +1,7 @@
+# Công cụ portable tạm thời (Prometheus, Grafana) và dữ liệu runtime trong W10
+.tools/
+*.db
+*.db-journal
+bt3_observability/prom_data/
+bt3_observability/grafana_data/
+bt3_observability/grafana/provisioning/dashboards/provider.yml
