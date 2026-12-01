@@ -1,0 +1,15 @@
+# Tập luật cảnh báo SLO p95 latency cho Thực hành 3
+groups:
+  - name: flask_api_red_alerts
+    rules:
+      - alert: ApiP95High
+        expr: |
+          histogram_quantile(0.95,
+            sum by(le)(rate(
+              flask_http_request_duration_seconds_bucket[5m]
+            ))) > 1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Độ trễ p95 của Flask API vượt quá 1 giây trong 5 phút liên tục"

@@ -1,0 +1,16 @@
+# Cấu hình scrape Prometheus cho TH3
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+
+# Nạp danh sách cảnh báo theo lưu ý
+rule_files:
+  - "rules/alert.yml"
+
+scrape_configs:
+  - job_name: 'flask-api'
+    metrics_path: /metrics
+    static_configs:
+      # Chạy trực tiếp trên máy local dùng 127.0.0.1:8000 (trên Docker network đổi thành app:8000)
+      - targets: ['127.0.0.1:8000']
+        labels: { env: prod }
